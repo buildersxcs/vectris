@@ -8,3 +8,7 @@ next-env.d.ts
 # Other brands' work, kept for reference only
 vectris moodboard */
 .claude
+
+# Large brand files live on the brand-assets branch, so the site stays quick to publish
+Vectris assets
+Vectris brand kit

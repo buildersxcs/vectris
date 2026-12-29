@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Arrow } from "./Btn";
 
-/** `reveal` opens the photo in five upright bars, like the logo. `open` puts an arrow tile in the corner that unfolds to these words when the link is hovered. */
+/** `reveal` opens the photo in five upright bars. `open` puts an arrow tile in the corner that unfolds to these words when the link is hovered. */
 export function Photo({ name, alt, sizes, className = "", reveal = false, open, priority = false }: { name: string; alt: string; sizes: string; className?: string; reveal?: boolean; open?: string; priority?: boolean }) {
   return (
     <div className={`photo ${className}`} data-in={reveal || undefined}>

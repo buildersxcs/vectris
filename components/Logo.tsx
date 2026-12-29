@@ -1,12 +1,16 @@
-export const bars = ["M0 0l4 3.6v10l-4-3.6z", "M5.5 5l4 3.6v10l-4-3.6z", "M11 10l2 1.8 2-1.8v10.4L13 22.2l-2-1.8z", "M16.5 8.6l4-3.6v10l-4 3.6z", "M22 3.6l4-3.6v10l-4 3.6z"];
+/** Five dotted lines rising from one root: a seedling, a sunrise and a V. Each dot is [x, y, radius] in a 100 box. */
+export const dots = [-2, -1, 0, 1, 2].map((line) => [0, 1, 2, 3, 4].slice(Math.abs(line % 2)).map((k) => {
+  const turn = line * 0.325, reach = 16.5 + k * 13.9;
+  return [50 + Math.sin(turn) * reach, 87 - Math.cos(turn) * reach, 3.2 + k * 0.8].map((n) => +n.toFixed(2));
+}));
+export const root = [50, 87, 5.6];
 
-/** Five conductors cut to a V. They lengthen like a load rising when the logo is hovered. */
+/** The lines reach a little further when the logo is hovered, the middle one first. */
 export function Mark() {
   return (
-    <svg className="mark" viewBox="0 0 26 24" aria-hidden="true">
-      {bars.map((d, i) => (
-        <path key={d} d={d} style={{ "--i": Math.abs(i - 2) } as React.CSSProperties} />
-      ))}
+    <svg className="mark" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx={root[0]} cy={root[1]} r={root[2]} />
+      {dots.map((line, i) => <g key={i} style={{ "--i": Math.abs(i - 2) } as React.CSSProperties}>{line.map(([x, y, r]) => <circle key={y} cx={x} cy={y} r={r} />)}</g>)}
     </svg>
   );
 }

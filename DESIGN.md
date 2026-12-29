@@ -35,8 +35,8 @@ Equipment is modelled and lit in 3D, then drawn as dots on a fixed grid: small d
 - Bark dots on light colours, Chalk dots on dark ones. Do not mix in icons or stock 3D.
 - Keep them large. One per section.
 
-## Logo at scale
-Use the five bars as windows onto a photo (`MarkWindow`), one large use per page at most.
+## Logo
+The name in Newsreader 400, tightly spaced, beside an icon of five dotted lines rising from one root: a seedling, a sunrise and a V. Always one flat colour. The dots grow as they rise and never touch. At scale the dots become windows onto a photo (`MarkWindow`), one large use per page at most.
 
 ## Spacing
 Six values in `app/globals.css`, and nothing else:
@@ -56,7 +56,7 @@ Square photos and colour panels, 4px corners on controls. Buttons are a label an
 - **563 million:** every dot is a million people. Scrolling lights the 300 million that Mission 300 aims to reach.
 - Gradients drift and bend towards the cursor. A grid of tiny dots grows near the cursor and stays away from small text (`data-quiet`).
 - Line drawings show what each service does: gather, hold, share, carry, count, watch (`lib/flows.ts`).
-- Headlines rise by word. Project photos open in five upright bars, like the logo. A linked photo carries an arrow tile in its corner that unfolds into words on hover, while the other links fade back. No bars or colour over a photo on hover, no squares, no zoom. Pages change at once, with no cover or wipe between them.
+- Headlines rise by word. Project photos open in five upright bars. A linked photo carries an arrow tile in its corner that unfolds into words on hover, while the other links fade back. No bars or colour over a photo on hover, no squares, no zoom. Pages change at once, with no cover or wipe between them.
 - Reduced motion, missing WebGL and "Pause motion" must all leave a complete page.
 
 - Text that is not clickable never moves on hover.

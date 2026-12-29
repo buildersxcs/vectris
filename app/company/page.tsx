@@ -25,7 +25,7 @@ export default function Company() {
       <PageHero layout="split" tone="blush" title={["Close to the ground.", "Close to people."]} text="Vectris is a technology and infrastructure company with one mission: dependable power for Africa, made with respect for the earth it comes from.">
         <Photo name="engineer" alt="Engineer in an orange hard hat in front of two trucks" sizes="(min-width: 900px) 50vw, 100vw" priority />
       </PageHero>
-      <section className="wrap vector"><MarkWindow photo="hills" alt="Golden hills under an evening sky, seen through the Vectris mark" /><p className="serif-title">A vector has size and direction. So does good infrastructure: big enough for the load, and pointed at the people who need it.</p></section>
+      <section className="wrap vector"><MarkWindow photo="pylons" alt="Power lines against an orange sunset, seen through the Vectris mark" /><p className="serif-title">A vector has size and direction. So does good infrastructure: big enough for the load, and pointed at the people who need it.</p></section>
       <section className="beliefs"><Photo name="potter" alt="A potter in an orange cap working at the wheel by a window" sizes="(min-width: 900px) 50vw, 100vw" className="drift" /><div><h2 className="title"><Words>What we hold to</Words></h2><div className="belief-list">{beliefs.map(([t, x]) => <div key={t}><h3>{t}</h3><p>{x}</p></div>)}</div></div></section>
       <section className="tone-sage block"><div className="wrap">
         <Head title="Six teams, one site plan" text="Everyone works from the same drawing, from the first tower to the last meter." />
