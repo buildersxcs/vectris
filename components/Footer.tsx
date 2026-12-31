@@ -9,20 +9,18 @@ import { Mark } from "./Logo";
 import { PauseMotion } from "./PauseMotion";
 import { Words } from "./Words";
 
-/** Every page closes on its own line and picture. The giant name is kept for Home. */
+/** Every page closes on its own line and picture, in one copper panel. The giant name is kept for Home. */
 export function Footer() {
   const path = usePathname();
   const end = closings.find((c) => path.startsWith(c.path))!;
   return (
     <footer className="footer">
-      <Ground key={end.ground} preset={end.ground} field={0} />
       {path !== "/contact" && (
-        <div className="closing" key={end.path} data-touch>
-          <Halftone name={end.art} fit="cover" cell={5} />
-          <div className="wrap">
-            <h2 className="serif-display"><Words>{end.line}</Words></h2>
-            <Btn href="/contact" tone="chalk">{end.label}</Btn>
-          </div>
+        <div className="block panel on-dark closing" key={end.path} data-touch>
+          <Ground preset="copper" field={0} />
+          {end.art && <Halftone name={end.art} fit="cover" cell={5} />}
+          <h2><Words>{end.line}</Words></h2>
+          <Btn href="/contact" tone="chalk">{end.label}</Btn>
         </div>
       )}
       <div className="wrap footer-in">

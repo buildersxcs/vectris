@@ -8,7 +8,7 @@ const kinds = ["All", ...new Set(projects.map((p) => p.kind))];
 export function ProjectList() {
   const [kind, setKind] = useState("All");
   return (
-    <div className="wrap projects">
+    <div className="block projects">
       <div className="filters" role="group" aria-label="Filter by type">{kinds.map((k) => <button key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{k}</button>)}</div>
       {/* Hidden, not removed, so a photo that has already been revealed stays revealed. */}
       {projects.map((p, i) => (

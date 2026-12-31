@@ -1,5 +1,3 @@
-import type { FlowName } from "./flows";
-
 export const nav = [
   { href: "/solutions", label: "Solutions" },
   { href: "/technology", label: "Technology" },
@@ -12,13 +10,13 @@ export const nav = [
 // Replace with the real address before launch. The contact form opens an email to it.
 export const contactEmail = "hello@vectris.example";
 
-export const solutions: { id: string; flow: FlowName; art: string; artAlt: string; tone: string; name: string; line: string; specs: [string, string][] }[] = [
-  { id: "solar", flow: "gather", art: "solar", artAlt: "Rows of tilted solar panels", tone: "sand", name: "Solar generation", line: "Ground, roof and carport solar, sized to the load behind it.", specs: [["Scale", "100 kWp to 50 MWp"], ["Connection", "Low or medium voltage"], ["Layout", "Fixed tilt or tracking"]] },
-  { id: "storage", flow: "hold", art: "battery", artAlt: "A battery container with fans on its roof", tone: "copper", name: "Battery storage", line: "Containerised batteries that carry the evening peak.", specs: [["Scale", "200 kWh to 100 MWh"], ["Chemistry", "Lithium iron phosphate"], ["Role", "Shift, backup, frequency"]] },
-  { id: "mini-grids", flow: "share", art: "village", artAlt: "A small town with tin roofs, trees, solar panels and power poles", tone: "lichen", name: "Mini-grids", line: "A complete local utility for towns the main grid has not reached.", specs: [["Scale", "50 kW to 5 MW"], ["Customers", "100 to 10,000 connections"], ["Standard", "Ready for grid connection"]] },
-  { id: "lines", flow: "carry", art: "lines", artAlt: "A transmission tower beside a transformer", tone: "rain", name: "Lines and substations", line: "The part of the network that decides whether power arrives.", specs: [["Voltage", "11 kV to 132 kV"], ["Transformers", "Up to 90 MVA"], ["Frequency", "50 Hz"]] },
-  { id: "metering", flow: "count", art: "meter", artAlt: "A prepaid electricity meter with a keypad", tone: "blush", name: "Smart metering", line: "Know where every unit goes, and bill for it fairly.", specs: [["Phases", "Single and three phase"], ["Network", "Radio mesh, cellular"], ["Billing", "Prepaid or postpaid"]] },
-  { id: "operations", flow: "watch", art: "truck", artAlt: "A service truck carrying a ladder and tools", tone: "sage", name: "Operations and care", line: "Someone watching, and someone nearby who can fix it.", specs: [["Cover", "24 hours, every day"], ["Reporting", "Monthly, by asset"], ["Term", "1 to 20 years"]] },
+export const solutions: { id: string; art: string; artAlt: string; name: string; line: string; specs: [string, string][] }[] = [
+  { id: "solar", art: "solar", artAlt: "Rows of tilted solar panels", name: "Solar generation", line: "Ground, roof and carport solar, sized to the load behind it.", specs: [["Scale", "100 kWp to 50 MWp"], ["Connection", "Low or medium voltage"], ["Layout", "Fixed tilt or tracking"]] },
+  { id: "storage", art: "battery", artAlt: "A battery container with fans on its roof", name: "Battery storage", line: "Containerised batteries that carry the evening peak.", specs: [["Scale", "200 kWh to 100 MWh"], ["Chemistry", "Lithium iron phosphate"], ["Role", "Shift, backup, frequency"]] },
+  { id: "mini-grids", art: "village", artAlt: "A small town with tin roofs, trees, solar panels and power poles", name: "Mini-grids", line: "A complete local utility for towns the main grid has not reached.", specs: [["Scale", "50 kW to 5 MW"], ["Customers", "100 to 10,000 connections"], ["Standard", "Ready for grid connection"]] },
+  { id: "lines", art: "lines", artAlt: "A transmission tower beside a transformer", name: "Lines and substations", line: "The part of the network that decides whether power arrives.", specs: [["Voltage", "11 kV to 132 kV"], ["Transformers", "Up to 90 MVA"], ["Frequency", "50 Hz"]] },
+  { id: "metering", art: "meter", artAlt: "A prepaid electricity meter with a keypad", name: "Smart metering", line: "Know where every unit goes, and bill for it fairly.", specs: [["Phases", "Single and three phase"], ["Network", "Radio mesh, cellular"], ["Billing", "Prepaid or postpaid"]] },
+  { id: "operations", art: "truck", artAlt: "A service truck carrying a ladder and tools", name: "Operations and care", line: "Someone watching, and someone nearby who can fix it.", specs: [["Cover", "24 hours, every day"], ["Reporting", "Monthly, by asset"], ["Term", "1 to 20 years"]] },
 ];
 
 export const sectors = [
@@ -31,14 +29,14 @@ export const sectors = [
 ];
 
 /** How each page ends: its own line, and one of its photos redrawn as points of light. */
-export const closings: { path: string; art: string; ground: "dusk" | "copper" | "iron" | "clay" | "leaf"; line: string; label: string }[] = [
-  { path: "/solutions", art: "end-solutions", ground: "copper", line: "Start with what keeps going off.", label: "Tell us what fails" },
-  { path: "/technology", art: "end-technology", ground: "iron", line: "Try it with your own numbers.", label: "Send us your load" },
-  { path: "/projects", art: "end-projects", ground: "clay", line: "The next one could be your town.", label: "Start a project" },
-  { path: "/impact", art: "end-impact", ground: "leaf", line: "Hold us to it.", label: "Ask us anything" },
-  { path: "/company", art: "end-company", ground: "copper", line: "Good work is made by hand.", label: "Write to us" },
-  { path: "/news", art: "end-news", ground: "dusk", line: "Every light here started with a question.", label: "Ask yours" },
-  { path: "/", art: "end-home", ground: "dusk", line: "Tell us about the place, and who lives there.", label: "Start a project" },
+export const closings: { path: string; art?: string; line: string; label: string }[] = [
+  { path: "/solutions", art: "end-solutions", line: "Start with what keeps going off.", label: "Tell us what fails" },
+  { path: "/technology", art: "end-technology", line: "Try it with your own numbers.", label: "Send us your load" },
+  { path: "/projects", art: "end-projects", line: "The next one could be your town.", label: "Start a project" },
+  { path: "/impact", art: "end-impact", line: "Hold us to it.", label: "Ask us anything" },
+  { path: "/company", art: "end-company", line: "Good work is made by hand.", label: "Write to us" },
+  { path: "/news", art: "end-news", line: "Every light here started with a question.", label: "Ask yours" },
+  { path: "/", line: "Tell us about the place, and who lives there.", label: "Start a project" },
 ];
 
 export const process = [
@@ -65,10 +63,10 @@ export const projects = [
 ];
 
 export const materials = [
-  { name: "Sand", tone: "sand", role: "Becomes the solar panel", photo: "sand", alt: "Wind-rippled sand", text: "Sand holds silicon. Refined and cut thinner than card, it turns daylight into electricity." },
-  { name: "Copper", tone: "copper", role: "Becomes the cable", photo: "copper", alt: "A coil of polished copper strip", text: "Few things move power better, and it can be melted down and used again." },
-  { name: "Iron", tone: "sage", role: "Becomes the battery", photo: "iron", alt: "The rough surface of rusted iron", text: "Our batteries store energy with iron and phosphate. No cobalt and no nickel." },
-  { name: "Clay", tone: "blush", role: "Becomes the insulator", photo: "clay", alt: "A potter shaping a wet clay pot by hand", text: "Fired into porcelain, it keeps high-voltage lines safely apart." },
+  { name: "Sand", role: "Becomes the solar panel", photo: "sand", alt: "Wind-rippled sand" },
+  { name: "Copper", role: "Becomes the cable", photo: "copper", alt: "A coil of polished copper strip" },
+  { name: "Iron", role: "Becomes the battery", photo: "iron", alt: "The rough surface of rusted iron" },
+  { name: "Clay", role: "Becomes the insulator", photo: "clay", alt: "A potter shaping a wet clay pot by hand" },
 ];
 
 export const hours = [

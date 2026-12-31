@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import { Btn } from "@/components/Btn";
+import { Say, Top } from "@/components/Frame";
 import { Halftone } from "@/components/Halftone";
-import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { Growth } from "@/components/Growth";
-import { Head } from "@/components/Head";
 import { Sectors } from "@/components/Sectors";
-import { Words } from "@/components/Words";
 import { solutions } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Solutions", description: "Solar, storage, mini-grids, lines and substations, metering and operations, delivered as one system." };
@@ -20,23 +17,23 @@ const faqs = [
 export default function Solutions() {
   return (
     <>
-      <PageHero layout="over" title={["From earth", "to everyday"]} text="Take one part or the whole chain. Each piece is designed to work with the next, and with what you already have.">
-        <Photo name="panels" alt="Rows of solar panels catching warm light" sizes="100vw" priority />
-      </PageHero>
-      {/* Each poster slides over the last. The link target sits outside it, because a stuck section has no fixed place to scroll to. */}
-      <div className="posters-stack">{solutions.map((s) => (
-        <Fragment key={s.id}>
-          <span id={s.id} />
-          <section className={`solution tone-${s.tone}`} aria-label={s.name}>
-            <div className="solution-top"><h2 className="display"><Words>{s.name}</Words></h2><p className="lede">{s.line}</p></div>
-            <Halftone name={s.art} alt={s.artAlt} className={`solution-art ${s.art === "meter" ? "upright" : ""}`} />
-            <div className="solution-foot"><dl className="figures">{s.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><Btn href="/contact">Start a project</Btn></div>
-          </section>
-        </Fragment>
-      ))}</div>
-      <section className="block wrap"><Head title="Who we work with" text="Pick one to see what they ask us for." /><Sectors /></section>
+      <Top shape="wide" title="From earth to everyday." text="Take one part, or the whole chain." action={<Btn href="/contact">Start a project</Btn>}>
+        <Photo name="panels" alt="Rows of solar panels catching warm light" sizes="(min-width: 860px) 74vw, 100vw" priority />
+        <div className="dots-panel"><Halftone name="battery" cell={2.4} /></div>
+        <p className="note note-hot">Each piece works with the next, and with what you already have.</p>
+      </Top>
+      <section className="block">
+        <Say title="Six services." text="Pick what you need. We make it work as one system." />
+        <div className="services">{solutions.map((s) => (
+          <article key={s.id} id={s.id} className="panel service-panel" data-touch>
+            <div className="service-words"><h3>{s.name}</h3><p className="lede">{s.line}</p><dl className="figures">{s.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+            <Halftone name={s.art} alt={s.artAlt} cell={3.4} />
+          </article>
+        ))}</div>
+      </section>
+      <section className="block"><Say title="Who we work with." text="Pick one to see what they ask us for." /><Sectors /></section>
       <Growth />
-      <section className="block wrap questions"><h2 className="title"><Words>Good questions</Words></h2><div className="faq">{faqs.map(([q, a], i) => <details key={q} name="faq" open={!i}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+      <section className="block questions"><Say title="Good questions." text="Straight answers." /><div className="faq">{faqs.map(([q, a], i) => <details key={q} name="faq" open={!i}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
     </>
   );
 }

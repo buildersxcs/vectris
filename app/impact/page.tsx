@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Ground } from "@/components/Ground";
-import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { Halftone } from "@/components/Halftone";
-import { Head } from "@/components/Head";
+import { Say, Top } from "@/components/Frame";
 import { Measures } from "@/components/Measures";
 import { Words } from "@/components/Words";
 import { facts } from "@/lib/content";
@@ -23,12 +21,14 @@ const promises = [
 export default function Impact() {
   return (
     <>
-      <PageHero layout="split" flip tone="lichen" title={["The land gives.", "We answer for it."]} text="Clean power still starts with digging. We would rather say so, use less, and plan the return.">
-        <Photo name="soil" alt="Two hands holding dark soil" sizes="(min-width: 900px) 50vw, 100vw" priority />
-      </PageHero>
-      <section className="block wrap facts">{facts.map((f) => <div key={f.value} data-in><p className="giant">{f.value}</p><div><p className="lede">{f.text}</p><a className="source" href={f.url}>{f.source}</a></div></div>)}</section>
-      <section className="tone-sand block"><div className="wrap">
-        <Head title="Where it comes from, where it goes" text="Every site plan starts with a material ledger. These are its main lines." />
+      <Top shape="half" title="The land gives. We answer for it." text="We use less, and plan the return.">
+        <Photo name="soil" alt="Two hands holding dark soil" sizes="(min-width: 860px) 50vw, 100vw" priority />
+        <Photo name="hills" alt="Dry golden hills under a wide evening sky" sizes="(min-width: 860px) 50vw, 100vw" priority />
+      </Top>
+      <section className="block facts">{facts.map((f) => <div key={f.value} data-in><p className="giant">{f.value}</p><div><p className="lede">{f.text}</p><a className="source" href={f.url}>{f.source}</a></div></div>)}</section>
+      <section className="block">
+        <Say title="Where it comes from, where it goes." text="Every site plan starts with a material ledger." />
+        <div className="panel">
         <div className="ledger">{ledger.map(([name, text, raw, rawAlt, made, madeAlt]) => (
           <article key={name} data-touch>
             <div className="loop">
@@ -38,13 +38,14 @@ export default function Impact() {
             <h3>{name}</h3><p>{text}</p>
           </article>))}
         </div>
-      </div></section>
-      <section className="photo-band"><Photo name="mangrove" alt="Green river channels winding through sand and mangroves" sizes="100vw" className="drift" /><div className="wrap"><h2 className="display"><Words>The best site plan leaves the river alone.</Words></h2></div></section>
-      <section className="block wrap"><Head title="What we will count" text="Results will appear here, site by site, as systems come into service." /><Measures /></section>
-      <section className="promise-band block"><Ground preset="leaf" /><div className="wrap">
-        <h2 className="serif-display"><Words>Good neighbours first.</Words></h2>
+        </div>
+      </section>
+      <section className="block panel scene-panel"><Photo name="mangrove" alt="Green river channels winding through sand and mangroves" sizes="100vw" className="drift" /><h2 className="display"><Words>The best site plan leaves the river alone.</Words></h2></section>
+      <section className="block"><Say title="What we will count." text="Results will appear here, site by site, as systems come into service." /><Measures /></section>
+      <section className="block">
+        <Say title="Good neighbours first." text="Four promises to the people who live beside our work." />
         <ul className="posters" tabIndex={0} aria-label="Our promises to neighbours">{promises.map(([t, x, photo, alt, tone]) => <li key={t} className={`tone-${tone}`}><Photo name={photo} alt={alt} sizes="(min-width: 1100px) 24vw, 78vw" /><div><h3 className="serif-title">{t}</h3><p>{x}</p></div></li>)}</ul>
-      </div></section>
+      </section>
     </>
   );
 }
