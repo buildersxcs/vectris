@@ -26,7 +26,7 @@ export default function Impact() {
       <PageHero layout="split" flip tone="lichen" title={["The land gives.", "We answer for it."]} text="Clean power still starts with digging. We would rather say so, use less, and plan the return.">
         <Photo name="soil" alt="Two hands holding dark soil" sizes="(min-width: 900px) 50vw, 100vw" priority />
       </PageHero>
-      <section className="block wrap facts">{facts.map((f) => <div key={f.value} data-in><p className="giant">{f.value}</p><p>{f.text}</p><a className="source mono" href={f.url}>{f.source}</a></div>)}</section>
+      <section className="block wrap facts">{facts.map((f) => <div key={f.value} data-in><p className="giant">{f.value}</p><div><p className="lede">{f.text}</p><a className="source" href={f.url}>{f.source}</a></div></div>)}</section>
       <section className="tone-sand block"><div className="wrap">
         <Head title="Where it comes from, where it goes" text="Every site plan starts with a material ledger. These are its main lines." />
         <div className="ledger">{ledger.map(([name, text, raw, rawAlt, made, madeAlt]) => (

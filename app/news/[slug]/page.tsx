@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/Photo";
+import { Words } from "@/components/Words";
 import { articles } from "@/lib/content";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -18,11 +19,10 @@ export default async function Article({ params }: Props) {
   return (
     <article className="wrap article">
       <p className="mono"><Link href="/news">News</Link> / {a.topic}</p>
-      <h1 className="serif-display">{a.title}</h1>
-      <p className="lede">{a.summary}</p>
+      <div className="article-top"><h1 className="serif-display"><Words>{a.title}</Words></h1><p className="lede">{a.summary}</p></div>
       <Photo name={a.photo} alt={a.alt} sizes="100vw" priority />
       <div className="prose">{a.body.map(([h, t]) => <section key={t}>{h && <h2>{h}</h2>}<p>{t}</p></section>)}</div>
-      <Link href={`/news/${next.slug}`} className="next-note"><span className="mono">Next</span><span className="serif-title">{next.title}</span></Link>
+      <Link href={`/news/${next.slug}`} className="next-note"><Photo name={next.photo} alt="" sizes="(min-width: 900px) 56vw, 100vw" open="Read note" /><div><span>Next note</span><span className="serif-title">{next.title}</span></div></Link>
     </article>
   );
 }

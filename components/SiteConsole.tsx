@@ -60,6 +60,10 @@ export function SiteConsole() {
   const o = orbit(at);
   return (
     <div className="console">
+      <div className="console-set">
+        <Choice label="What is the weather like?" options={weathers} value={weather} onPick={setWeather} />
+        <Choice label="How much power is the town using?" options={uses} value={use} onPick={setUse} />
+      </div>
       <div ref={panel} className="day" style={{ "--sky": sky(at / 2) } as React.CSSProperties}>
         <div className="day-now">
           <p className="console-time">{clock(at)}</p>
@@ -93,11 +97,7 @@ export function SiteConsole() {
           <button type="button" className="play" onClick={() => (playing ? setPlaying(false) : play())}>{playing ? "Pause" : "Play the day"}</button>
         </div>
       </div>
-      <div className="console-foot">
-        <Choice label="What is the weather like?" options={weathers} value={weather} onPick={setWeather} />
-        <Choice label="How much power is the town using?" options={uses} value={use} onPick={setUse} />
-        <p className="day-note">More dots means the town is using more power. This is a simulated town of 6,000 people, not live data.</p>
-      </div>
+      <p className="day-note">More dots means the town is using more power. This is a simulated town of 6,000 people, not live data.</p>
     </div>
   );
 }

@@ -8,11 +8,25 @@ import { Logo } from "./Logo";
 
 export function Header() {
   const path = usePathname();
+  const bar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => { menu.current?.close(); }, [path]);
+  useEffect(() => {
+    const el = bar.current!;
+    let last = scrollY;
+    el.classList.remove("away");
+    const read = () => {
+      const y = scrollY;
+      // A few pixels of slack, so a resting thumb does not make the bar flicker.
+      if (Math.abs(y - last) < 6) return;
+      el.classList.toggle("away", y > last && y > 160); last = y;
+    };
+    addEventListener("scroll", read, { passive: true });
+    return () => removeEventListener("scroll", read);
+  }, [path]);
   const links = nav.map((n) => <Link key={n.href} href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</Link>);
   return (
-    <header className="header wrap">
+    <header ref={bar} className="header wrap">
       <Link href="/" className="chip" aria-label="Vectris home"><Logo /></Link>
       <nav className="chip nav" aria-label="Main">{links}</nav>
       <div className="header-cta"><Btn href="/contact" tone="fern">Start a project</Btn></div>

@@ -25,7 +25,7 @@ Sun #C98F33, battery #5A95DA, backup #D14B55, on Moss only. Checked for colour b
 ## Type
 - **Inter Tight 300**, tracked in to about -0.06em: headlines and material names.
 - **Newsreader 300**: sentences about people, land and mission.
-- **Geist Mono 12px**: data, times and sources only.
+- **Geist Mono 13px**: data, times and sources only.
 - Never bold.
 - All three are open source under the SIL Open Font License 1.1: free for commercial use, on the web and in print. The fonts themselves may not be sold on their own.
 
@@ -41,7 +41,8 @@ The name in Newsreader 400, tightly spaced, beside an icon of five dotted lines 
 ## Spacing
 Six values in `app/globals.css`, and nothing else:
 - `--gut` page edge, `--space` between sections, `--gap` heading to content, `--col` between columns, `--tile` between tiles, `--pad` inside a tile.
-- Every section opens with `<Head>`: the heading, then one line of text with its button opposite.
+- Every section opens with `<Head>`: a large heading on the left (eight parts), its line of text and button together on the right (four parts), level with the heading's last line. Numbers, articles and the footer keep the same split.
+- A picture and the controls that change it must fit on one 1440 x 900 screen.
 - Full-width colour is for heroes, pinned scenes and dark bands. Everything else sits inside the page edge with `--space` around it.
 - No divider lines and no ruled tables. Separate things with space, colour or a picture. If a section is only a list of text, draw it.
 
@@ -57,6 +58,9 @@ Square photos and colour panels, 4px corners on controls. Buttons are a label an
 - Gradients drift and bend towards the cursor. A grid of tiny dots grows near the cursor and stays away from small text (`data-quiet`).
 - Line drawings show what each service does: gather, hold, share, carry, count, watch (`lib/flows.ts`).
 - Headlines rise by word. Project photos open in five upright bars. A linked photo carries an arrow tile in its corner that unfolds into words on hover, while the other links fade back. No bars or colour over a photo on hover, no squares, no zoom. Pages change at once, with no cover or wipe between them.
+- The top bar steps away while you scroll down and returns on any scroll up or tab key, so it never covers a heading or button.
+- Nothing may move the words around it. Photo pills open inside space that is already kept for them. Layout shift stays below 0.01 on every page.
+- Entrances finish within about a second, and dot pictures load one screen ahead, so nothing is half-drawn on arrival.
 - Reduced motion, missing WebGL and "Pause motion" must all leave a complete page.
 
 - Text that is not clickable never moves on hover.

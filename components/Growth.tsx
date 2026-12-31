@@ -9,7 +9,7 @@ const COLS = 480, BARK = [42, 26, 17], CHALK = [244, 242, 241];
 /** For each step: how much is sketched, paid for, built, and how dark it is outside. */
 const LOOK = [[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]];
 /** Seconds each of those takes to arrive. Building is the slow one. */
-const PACE = [0.7, 0.7, 2.6, 1.4];
+const PACE = [0.6, 0.6, 1.8, 0.9];
 const TONES = ["tone-blush", "tone-rain", "tone-sand", "tone-lichen", "moss"];
 /** Labels for each step, placed on the picture in percent. */
 const PINS: [x: number, y: number, text: string][][] = [

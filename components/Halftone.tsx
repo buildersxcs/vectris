@@ -39,7 +39,7 @@ export function Halftone({ name, alt = "", cell = 4.4, fit = "contain", classNam
     const frame = (now: number) => {
       raf = 0;
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (grown < 1) { grown = Math.min(1, grown + dt / 1.3); all(); raf = requestAnimationFrame(frame); return; }
+      if (grown < 1) { grown = Math.min(1, grown + dt / 0.9); all(); raf = requestAnimationFrame(frame); return; }
       const near = mouse.on ? [(mouse.x - left - REACH) / size, (mouse.y - top - REACH) / size, (mouse.x - left + REACH) / size, (mouse.y - top + REACH) / size].map(Math.round) : null;
       const b = near && loose ? [Math.min(near[0], loose[0]), Math.min(near[1], loose[1]), Math.max(near[2], loose[2]), Math.max(near[3], loose[3])] : near ?? loose;
       if (!b) return;
@@ -80,15 +80,17 @@ export function Halftone({ name, alt = "", cell = 4.4, fit = "contain", classNam
       if (grown >= 1) all(); else wake();
     };
     const ro = new ResizeObserver(build);
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }, { rootMargin: "0px 0px -8% 0px" });
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); });
+    // Pictures load one screen ahead: ready on arrival, without all of them slowing the first view.
+    const ahead = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ahead.disconnect(); img.src = `/dots/${name}.png`; } }, { rootMargin: "100%" });
     const move = (e: PointerEvent) => { const b = box.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; mouse.on = mouse.x > -REACH && mouse.y > -REACH && mouse.x < w + REACH && mouse.y < h + REACH; wake(); };
     const leave = () => { mouse.on = false; wake(); };
     box.append(canvas);
     img.onload = () => { ro.observe(box); io.observe(box); };
-    img.src = `/dots/${name}.png`;
+    ahead.observe(box);
     const events = [["pointermove", move], ["pointerdown", move], ["pointerleave", leave], ["pointerup", (e: PointerEvent) => { if (e.pointerType !== "mouse") leave(); }], ["pointercancel", leave]] as [string, EventListener][];
     if (!still) events.forEach(([k, f]) => area.addEventListener(k, f, { passive: true }));
-    return () => { img.onload = null; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); events.forEach(([k, f]) => area.removeEventListener(k, f)); canvas.remove(); };
+    return () => { img.onload = null; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); ahead.disconnect(); events.forEach(([k, f]) => area.removeEventListener(k, f)); canvas.remove(); };
   }, [name, cell, fit]);
   return <div ref={host} className={`halftone ${className}`} role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true} />;
 }

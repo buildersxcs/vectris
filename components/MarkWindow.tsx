@@ -9,7 +9,7 @@ export function MarkWindow({ photo, alt }: { photo: string; alt: string }) {
       {[...dots, [root]].map((line, i) => (
         <g key={i} style={{ "--i": Math.abs(i - 2) } as React.CSSProperties}>
           <clipPath id={`line-${i}`}>{line.map(([x, y, r]) => <circle key={y} cx={x} cy={y} r={r} />)}</clipPath>
-          <g clipPath={`url(#line-${i})`}><image href={props.src} x="-25" y="0" width="150" height="100" preserveAspectRatio="xMidYMid slice" /></g>
+          <g clipPath={`url(#line-${i})`}><image href={props.src} x="-65" y="0" width="230" height="153" preserveAspectRatio="xMidYMid slice" /></g>
         </g>
       ))}
     </svg>
