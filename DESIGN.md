@@ -34,6 +34,13 @@ Equipment is modelled and lit in 3D, then drawn as dots on a fixed grid: small d
 - They stand still. Dots part around a cursor or finger, then settle. Nothing follows the cursor.
 - Bark dots on light colours, Chalk dots on dark ones. Do not mix in icons or stock 3D.
 - Keep them large. One per section.
+- Photos can be redrawn as dots too: brighter means a bigger dot, in Chalk on a dark gradient. This is how every page ends.
+
+## Photos
+One photo, one job. A photo may appear on a teaser and on the page it leads to, and as dots in one page ending. Nowhere else. Stock people are never presented as Vectris staff or customers.
+
+## Endings
+Every page except Contact closes on its own full-screen line, button and dot picture (`closings` in `lib/content.ts`), above the shared links. Only Home shows the giant name.
 
 ## Logo
 The name in Newsreader 400, tightly spaced, beside an icon of five dotted lines rising from one root: a seedling, a sunrise and a V. Always one flat colour. The dots grow as they rise and never touch. At scale the dots become windows onto a photo (`MarkWindow`), one large use per page at most.
@@ -42,6 +49,7 @@ The name in Newsreader 400, tightly spaced, beside an icon of five dotted lines 
 Six values in `app/globals.css`, and nothing else:
 - `--gut` page edge, `--space` between sections, `--gap` heading to content, `--col` between columns, `--tile` between tiles, `--pad` inside a tile.
 - Every section opens with `<Head>`: a large heading on the left (eight parts), its line of text and button together on the right (four parts), level with the heading's last line. Numbers, articles and the footer keep the same split.
+- One heading on a page may break the pattern and run the full width (`<Head wide>`): Home projects and Technology jobs.
 - A picture and the controls that change it must fit on one 1440 x 900 screen.
 - Full-width colour is for heroes, pinned scenes and dark bands. Everything else sits inside the page edge with `--space` around it.
 - No divider lines and no ruled tables. Separate things with space, colour or a picture. If a section is only a list of text, draw it.
@@ -53,7 +61,7 @@ Square photos and colour panels, 4px corners on controls. Buttons are a label an
 - **Signature:** the hero landscape. A whole power network builds from the ground up, once, in dots, with its parts labelled.
 - **Six services (Home):** scrolling moves through them, so it works the same on a phone. Flowing lines only, no pictures: 54 lines that swell and thin in folds, breathe slowly, and carry bright beads of power.
 - **Six services (Solutions):** one full-screen poster each: a very large name, one sentence, the dotted picture, one row of facts, one button. Each poster slides over the last. Everything must fit on a 1280 x 680 laptop.
-- **How a project grows (Solutions):** one full-screen town through five steps. The equipment is sketched, paid for, then built part by part, and the last step brings night and lit windows. The sky colour changes each step. On phones the view travels to what is being built.
+- **How a project grows (Solutions):** one full-screen town through five steps. The equipment is sketched, paid for, then built part by part, and the last step brings night and lit windows. The sky colour changes each step. Phones have their own tall drawing, with the homes above and the solar field and battery below, so the whole town is always in view.
 - **563 million:** every dot is a million people. Scrolling lights the 300 million that Mission 300 aims to reach.
 - Gradients drift and bend towards the cursor. A grid of tiny dots grows near the cursor and stays away from small text (`data-quiet`).
 - Line drawings show what each service does: gather, hold, share, carry, count, watch (`lib/flows.ts`).

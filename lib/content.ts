@@ -22,12 +22,23 @@ export const solutions: { id: string; flow: FlowName; art: string; artAlt: strin
 ];
 
 export const sectors = [
-  { name: "Utilities", photo: "pylons", need: "Reduce losses, relieve overloaded feeders and connect new customers.", fit: "Lines, substations, metering" },
-  { name: "Governments", photo: "village", need: "Electrify towns, schools and clinics on a budget that can be audited.", fit: "Mini-grids, metering, operations" },
-  { name: "Industry and mining", photo: "redearth", need: "Cut diesel and keep production running when the grid does not.", fit: "Solar, storage, substations" },
-  { name: "Healthcare", photo: "healthcare", need: "Protect theatres, oxygen and cold chain through every outage.", fit: "Solar, storage, operations" },
-  { name: "Telecoms and data", photo: "nairobi", need: "Keep towers and server rooms up, with fewer generator visits.", fit: "Storage, solar, monitoring" },
-  { name: "Property and commerce", photo: "lagos", need: "Give tenants steady power and one clear bill.", fit: "Solar, storage, metering" },
+  { name: "Utilities", photo: "linecrew", need: "Reduce losses, relieve overloaded feeders and connect new customers.", fit: "Lines, substations, metering" },
+  { name: "Governments", photo: "classroom", need: "Electrify towns, schools and clinics on a budget that can be audited.", fit: "Mini-grids, metering, operations" },
+  { name: "Industry and mining", photo: "haultruck", need: "Cut diesel and keep production running when the grid does not.", fit: "Solar, storage, substations" },
+  { name: "Healthcare", photo: "scrubs", need: "Protect theatres, oxygen and cold chain through every outage.", fit: "Solar, storage, operations" },
+  { name: "Telecoms and data", photo: "masts", need: "Keep towers and server rooms up, with fewer generator visits.", fit: "Storage, solar, monitoring" },
+  { name: "Property and commerce", photo: "broadstreet", need: "Give tenants steady power and one clear bill.", fit: "Solar, storage, metering" },
+];
+
+/** How each page ends: its own line, and one of its photos redrawn as points of light. */
+export const closings: { path: string; art: string; ground: "dusk" | "copper" | "iron" | "clay" | "leaf"; line: string; label: string }[] = [
+  { path: "/solutions", art: "end-solutions", ground: "copper", line: "Start with what keeps going off.", label: "Tell us what fails" },
+  { path: "/technology", art: "end-technology", ground: "iron", line: "Try it with your own numbers.", label: "Send us your load" },
+  { path: "/projects", art: "end-projects", ground: "clay", line: "The next one could be your town.", label: "Start a project" },
+  { path: "/impact", art: "end-impact", ground: "leaf", line: "Hold us to it.", label: "Ask us anything" },
+  { path: "/company", art: "end-company", ground: "copper", line: "Good work is made by hand.", label: "Write to us" },
+  { path: "/news", art: "end-news", ground: "dusk", line: "Every light here started with a question.", label: "Ask yours" },
+  { path: "/", art: "end-home", ground: "dusk", line: "Tell us about the place, and who lives there.", label: "Start a project" },
 ];
 
 export const process = [
@@ -42,7 +53,7 @@ export const projects = [
   { id: "market-town", kind: "Mini-grid", photo: "village", alt: "Aerial view of a town of metal roofs along a red dirt road", name: "Market town mini-grid", setting: "A town of 6,000, far from the main grid",
     text: "Solar and storage feed a new low-voltage network with prepaid meters. Mills and cold rooms are offered a cheaper daytime rate, which uses midday sun and shrinks the battery.",
     specs: [["Solar", "480 kWp"], ["Battery", "1.2 MWh"], ["Connections", "1,100"], ["Backup", "Diesel, storm days only"]] },
-  { id: "hospital", kind: "Solar and storage", photo: "roofers", alt: "Two workers in hard hats sitting on a tiled roof", name: "Teaching hospital supply", setting: "A regional hospital on a weak feeder",
+  { id: "hospital", kind: "Solar and storage", photo: "healthcare", alt: "Two surgeons at work under theatre lights", name: "Teaching hospital supply", setting: "A regional hospital on a weak feeder",
     text: "Critical circuits are split from general ones, so theatres, oxygen and vaccine fridges stay on battery while everything else waits for the grid.",
     specs: [["Solar", "900 kWp"], ["Battery", "2.4 MWh"], ["Critical load", "250 kW"], ["Ride-through", "About 9 hours"]] },
   { id: "mine", kind: "Solar and storage", photo: "redearth", alt: "Red earth plain with a road crossing it under a blue sky", name: "Mine-site hybrid", setting: "A remote mine running on diesel",

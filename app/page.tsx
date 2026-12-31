@@ -64,7 +64,7 @@ export default function Home() {
       </section>
 
       <section className="block">
-        <div className="wrap"><Head title="Designed for real ground." text="Four reference designs, worked through with the numbers showing."><Btn href="/projects">All projects</Btn></Head></div>
+        <div className="wrap"><Head wide title="Designed for real ground." text="Four reference designs, worked through with the numbers showing."><Btn href="/projects">All projects</Btn></Head></div>
         <ul className="strip" tabIndex={0} aria-label="Reference designs, scrolls sideways">
           {projects.map((p) => <li key={p.id}><Link href={`/projects#${p.id}`}><Photo name={p.photo} alt={p.alt} sizes="(min-width: 900px) 44vw, 82vw" open="See the design" /><span className="mono">{p.kind}</span><h3>{p.name}</h3><p>{p.setting}</p></Link></li>)}
         </ul>

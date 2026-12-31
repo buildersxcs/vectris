@@ -72,7 +72,7 @@ export function Halftone({ name, alt = "", cell = 4.4, fit = "contain", classNam
       cols = Math.min(img.naturalWidth, Math.round(wide / (w < 480 ? Math.min(cell, 3.1) : cell))); rows = Math.round((cols * tall) / wide);
       size = wide / cols; left = (w - wide) / 2; top = (h - tall) / 2;
       canvas.width = w * dpr; canvas.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = getComputedStyle(box).color;
-      const small = document.createElement("canvas"), s = small.getContext("2d")!;
+      const small = document.createElement("canvas"), s = small.getContext("2d", { willReadFrequently: true })!;
       small.width = cols; small.height = rows; s.imageSmoothingQuality = "high"; s.drawImage(img, 0, 0, cols, rows);
       const px = s.getImageData(0, 0, cols, rows).data;
       r = Float32Array.from({ length: cols * rows }, (_, i) => (px[i * 4] / 255) ** 0.6 * size * 0.54);

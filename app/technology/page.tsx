@@ -24,8 +24,8 @@ export default function Technology() {
       </PageHero>
       <section className="moss block"><div className="wrap"><Head title="Run a site for a day" text="Pick an hour to see what is keeping the lights on. Then change the weather and watch how the town copes." /><SiteConsole /></div></section>
       <section className="strata" aria-label="Four layers">{layers.map(([t, x, tone, art, alt], i) => <div key={t} data-touch className={`tone-${tone}`} style={{ "--i": i } as React.CSSProperties}><div className="wrap"><div><h2 className="giant">{t}</h2><p className="lede">{x}</p></div><Halftone name={art} alt={alt} /></div></div>)}</section>
-      <section className="block wrap"><Head title="What it does all day" text="Four jobs, running quietly in the background." /><Jobs /></section>
-      <section className="photo-band"><Photo name="pylons" alt="Transmission towers and lines at sunset" sizes="100vw" className="drift" /><div className="wrap"><h2 className="display"><Words>When the signal drops, the power stays.</Words></h2></div></section>
+      <section className="block wrap"><Head wide title="What it does all day" text="Four jobs, running quietly in the background." /><Jobs /></section>
+      <section className="photo-band"><Photo name="nightline" alt="A line worker on a pole against the evening sky" sizes="100vw" className="drift" /><div className="wrap"><h2 className="display"><Words>When the signal drops, the power stays.</Words></h2></div></section>
       <section className="block tone-rain" data-touch>
         <div className="wrap"><Head title="Built to be open" text="No locked boxes. It works with the equipment you have, and the data stays yours." />
           <div className="open-kit"><Halftone name="controller" alt="A site controller with a small screen, switches and cables" /><dl>{specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>

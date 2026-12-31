@@ -15,10 +15,10 @@ const ledger = [
   ["Steel and concrete", "Iron and stone become towers, bolted so they can move to another site.", "stone", "Stony red ground", "pylon", "a transmission tower"],
 ];
 const promises = [
-  ["Ask first", "Open meetings come before a layout is drawn. We publish what changed because of them.", "market", "A busy fruit market", "lichen"],
-  ["Leave room", "We avoid homes, farms and wetlands. Where land is needed, terms are written, fair and translated.", "hills", "Golden hills in evening light", "sand"],
+  ["Ask first", "Open meetings come before a layout is drawn. We publish what changed because of them.", "meeting", "Women in bright cloth at an outdoor meeting", "lichen"],
+  ["Leave room", "We avoid homes, farms and wetlands. Where land is needed, terms are written, fair and translated.", "farmland", "Green plots of farmland under a wide sky", "sand"],
   ["Keep people safe", "Anyone can stop work. Incidents are reported, investigated and shared.", "roofers", "Two workers in hard hats on a roof", "rain"],
-  ["Teach the work", "Local technicians are trained on the system they will look after.", "potter", "A potter at work by a window", "blush"],
+  ["Teach the work", "Local technicians are trained on the system they will look after.", "technician", "An electrician in a yellow hard hat wiring a meter", "blush"],
 ];
 export default function Impact() {
   return (

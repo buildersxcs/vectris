@@ -12,26 +12,33 @@ const LOOK = [[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 
 const PACE = [0.6, 0.6, 1.8, 0.9];
 const TONES = ["tone-blush", "tone-rain", "tone-sand", "tone-lichen", "moss"];
 /** Labels for each step, placed on the picture in percent. */
-const PINS: [x: number, y: number, text: string][][] = [
+type Pins = [x: number, y: number, text: string][][];
+const PINS: Pins = [
   [[33, 42, "Open ground"], [55, 43, "Homes and shops"]],
   [[33, 31, "Solar goes here"], [43, 38, "Battery here"]],
   [[33, 31, "Buy it outright"], [50, 43, "Or pay for the power"]],
   [[33, 31, "Solar first"], [43, 38, "Then storage"], [58, 30, "Then the lines"]],
   [[43, 34, "Filled by day"], [55, 43, "Lights on all night"]],
 ];
-/** Phones see part of the scene at a time, so the view travels: this is its middle, in percent, at each step. */
-const VIEW = [50, 33, 44, 48, 58];
+/** Phones get their own tall drawing: homes above, solar field and battery below. */
+const TALL_PINS: Pins = [
+  [[10, 13, "Homes and shops"], [30, 66, "Open ground"]],
+  [[30, 61, "Solar goes here"], [66, 74, "Battery here"]],
+  [[30, 61, "Buy it outright"], [10, 13, "Or pay for the power"]],
+  [[30, 61, "Solar first"], [66, 74, "Then storage"], [48, 13, "Then the lines"]],
+  [[66, 74, "Filled by day"], [10, 13, "Lights on all night"]],
+];
 const load = (name: string) => new Promise<HTMLImageElement>((done, fail) => { const i = new Image(); i.onload = () => done(i); i.onerror = fail; i.src = `/dots/${name}.png`; });
 
 /** One place in dots: surveyed, sketched, paid for, built part by part, then lit when night falls. */
-function Place({ step }: { step: number }) {
+function Place({ step, name, dot }: { step: number; name: string; dot: number }) {
   const host = useRef<HTMLDivElement>(null);
   const want = useRef(step);
   const wake = useRef<() => void>(undefined);
   useEffect(() => { want.current = step; wake.current?.(); }, [step]);
   useEffect(() => {
     const box = host.current!, base = document.createElement("canvas"), c = base.getContext("2d")!, over = document.createElement("canvas"), o = over.getContext("2d")!, still = prefersStill();
-    let pics: HTMLImageElement[] = [], cols = 0, rows = 0, size = 1, w = 0, h = 0, dirty = true, gone = false;
+    let pics: HTMLImageElement[] = [], cols = 0, rows = 0, size = 1, w = 0, h = 0, dirty = true, gone = false, asked = false;
     /** before, after, after at night, windows, and which part a dot belongs to (0 none, then solar, battery, lines). */
     let before = new Float32Array(), after = before, night = before, lamps = before, part = before;
     const now = [0, 0, 0, 0];
@@ -53,7 +60,7 @@ function Place({ step }: { step: number }) {
         v += (night[i] - v) * dark;
         if (dark > 0 && lamps[i] > 0.35) { windows.push(X(x), Y(y)); if (dark > 0.5) continue; }
         // The ground itself: a sparse grid that ties the picture together.
-        if (y > rows * 0.24 && x % 4 === 0 && y % 4 === 0) v = Math.max(v, 0.2);
+        if (y > rows * 0.12 && x % 4 === 0 && y % 4 === 0) v = Math.max(v, 0.2);
         const r = v * size * 0.54;
         if (r < 0.2) continue;
         c.moveTo(X(x) + r, Y(y)); c.arc(X(x), Y(y), r, 0, 6.3);
@@ -68,9 +75,11 @@ function Place({ step }: { step: number }) {
       const d = Math.min(1.5, dpr);
       for (const cv of [base, over]) { cv.width = w * d; cv.height = h * d; }
       for (const x of [c, o]) x.setTransform(d, 0, 0, d, 0, 0);
+      // Only the drawing on show has a size, so only that one is fetched.
+      if (!asked) { asked = true; Promise.all([name, `${name}-parts`].map(load)).then((p) => { if (gone) return; pics = p; build(w, h, dpr); stage.wake(); }, () => { /* the words still tell the whole story */ }); }
       if (!pics.length) return;
-      cols = Math.min(COLS, Math.round(w / 3.4)); rows = Math.round((cols * 9) / 16); size = w / cols;
-      const small = document.createElement("canvas"), s = small.getContext("2d")!;
+      cols = Math.min(COLS, pics[0].naturalWidth, Math.round(w / dot)); rows = Math.round((cols * pics[0].naturalHeight) / pics[0].naturalWidth); size = w / cols;
+      const small = document.createElement("canvas"), s = small.getContext("2d", { willReadFrequently: true })!;
       small.width = cols; small.height = rows; s.imageSmoothingQuality = "high";
       const read = (p: HTMLImageElement, smooth: boolean) => { s.imageSmoothingEnabled = smooth; s.drawImage(p, 0, 0, cols, rows); const px = s.getImageData(0, 0, cols, rows).data; return (ch: number, pow = 1) => Float32Array.from({ length: cols * rows }, (_, i) => (px[i * 4 + ch] / 255) ** pow); };
       const site = read(pics[0], true), parts = read(pics[1], false);
@@ -101,9 +110,8 @@ function Place({ step }: { step: number }) {
     });
     wake.current = stage.wake;
     base.setAttribute("aria-hidden", "true"); box.prepend(base);
-    Promise.all(["site", "site-parts"].map(load)).then((p) => { if (gone) return; pics = p; const r = box.getBoundingClientRect(); build(r.width, r.height, devicePixelRatio || 1); stage.wake(); }, () => { /* the words still tell the whole story */ });
     return () => { gone = true; stage.stop(); base.remove(); };
-  }, []);
+  }, [name, dot]);
   return <div ref={host} className="place-art" role="img" aria-label="A town of homes and trees. Solar panels, a battery and power lines are sketched, then built, and then the windows light up at night." />;
 }
 
@@ -113,10 +121,12 @@ export function Growth() {
   return (
     <section ref={section} className={`growth ${TONES[at]}`} aria-label="How a project grows">
       <div className="growth-pin">
-        <div className="place" style={{ "--view": VIEW[at] } as React.CSSProperties}>
-          <Place step={at} />
-          <div key={at} className="pins" aria-hidden="true">{PINS[at].map(([x, y, text]) => <span key={text} style={{ left: `${x}%`, top: `${y}%` }}><b>{text}</b></span>)}</div>
-        </div>
+        {([["wide", "site", 3.4, PINS], ["tall", "sitem", 2.2, TALL_PINS]] as const).map(([size, name, dot, pins]) => (
+          <div key={size} className={`place place-${size}`}>
+            <Place step={at} name={name} dot={dot} />
+            <div key={at} className="pins" aria-hidden="true">{pins[at].map(([x, y, text]) => <span key={text} style={{ left: `${x}%`, top: `${y}%` }}><b>{text}</b></span>)}</div>
+          </div>
+        ))}
         <div className="wrap growth-in">
           <h2 className="title"><Words>How a project grows</Words></h2>
           <div className="growth-foot">
