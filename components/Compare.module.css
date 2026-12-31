@@ -1,0 +1,4 @@
+.bar { position: fixed; right: 210px; top: 14px; z-index: 50; display: flex; gap: 2px; padding: 4px; border-radius: 6px; background: #2A1A11; color: #F4F2F1; font-size: 14px; white-space: nowrap; }
+.bar a { padding: 9px 12px; border-radius: 4px; } .bar a[aria-current] { background: #F4F2F1; color: #2A1A11; } .bar a:not([aria-current]):hover { background: #5A4030; }
+@media (max-width: 1100px) { .bar { right: auto; left: 190px; } }
+@media (max-width: 700px) { .bar { left: 160px; } .bar a { padding: 9px 10px; } .bar span { display: none; } }
